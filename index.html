@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Store • Premium Digital Assets</title>
+    
+    <!-- 💎 PREMIUM FONTS: Plus Jakarta Sans (SaaS Look) & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* 🎨 ULTRA-PREMIUM COLOR PALETTE (Enterprise Grade) */
+        :root {
+            --bg-body: #F8FAFC;        /* Cool Slate White */
+            --bg-surface: #FFFFFF;     /* Pure White */
+            
+            /* Typography */
+            --text-title: #0F172A;     /* Slate 900 (Deepest Blue-Black) */
+            --text-body: #475569;      /* Slate 600 */
+            --text-muted: #94A3B8;     /* Slate 400 */
+
+            /* Accents */
+            --primary: #0F172A;        /* Premium Black/Blue */
+            --primary-hover: #1E293B;  
+            --accent-blue: #2563EB;    /* Electric Blue for Links/Highlights */
+            
+            /* Borders & Shadows */
+            --border: #E2E8F0;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-title);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .brand { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* 🧱 GLASS NAVBAR */
+        .navbar {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            position: sticky; top: 0; z-index: 100;
+            padding: 18px 0;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-size: 22px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+
+        /* ⚡ HIGH-END BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 24px; font-size: 14px; font-weight: 600;
+            border-radius: 10px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent; letter-spacing: 0.3px;
+        }
+        
+        .btn-primary {
+            background: var(--primary); color: white;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-outline {
+            background: white; border: 1px solid var(--border); color: var(--text-title);
+        }
+        .btn-outline:hover { border-color: var(--text-muted); background: #F8FAFC; }
+
+        .btn-full { width: 100%; }
+
+        /* 🔥 OFFICIAL GOOGLE LOGIN BUTTON */
+        .btn-google {
+            background: white; color: #3c4043;
+            border: 1px solid #dadce0; border-radius: 24px;
+            padding: 12px 20px; font-weight: 500; font-family: 'Roboto', sans-serif;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            width: 100%; cursor: pointer; transition: background 0.2s;
+            margin-bottom: 24px;
+        }
+        .btn-google:hover { background: #f7fafe; border-color: #d2e3fc; }
+        .btn-google svg { width: 20px; height: 20px; }
+
+        /* 📦 HERO SECTION */
+        .hero { text-align: center; padding: 80px 20px 60px; max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: 48px; font-weight: 800; letter-spacing: -1.5px; color: var(--text-title); line-height: 1.1; margin-bottom: 16px; }
+        .hero p { font-size: 18px; color: var(--text-body); }
+
+        /* 🛍️ PRODUCT CARDS (Clean SaaS Style) */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; padding-bottom: 80px; }
+        
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex; flex-direction: column;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: #CBD5E1; }
+
+        .card-img-box {
+            height: 220px; background: #F1F5F9;
+            display: flex; align-items: center; justify-content: center;
+            padding: 30px; border-bottom: 1px solid var(--border);
+        }
+        .card-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); transition: transform 0.4s; }
+        .card:hover .card-img { transform: scale(1.05); }
+
+        .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+        .card-title { font-size: 18px; font-weight: 700; color: var(--text-title); margin-bottom: 6px; }
+        .card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 16px; }
+        .price-tag { font-size: 20px; font-weight: 800; color: var(--text-title); letter-spacing: -0.5px; }
+        .btn-view { font-size: 13px; font-weight: 600; color: var(--accent-blue); background: #EFF6FF; padding: 6px 14px; border-radius: 20px; }
+
+        /* 🪟 MODALS (Backdrop Blur) */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px);
+            z-index: 200; display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s ease; padding: 20px;
+        }
+        .modal-active { display: flex; opacity: 1; }
+
+        .modal-box {
+            background: white; width: 950px; max-width: 100%; height: 85vh;
+            border-radius: 24px; overflow: hidden; display: flex;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes modalPop { from { transform: scale(0.95) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+        /* Product Modal Layout */
+        .m-left { flex: 1.3; background: #F8FAFC; padding: 40px; display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--border); }
+        .m-left img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border-radius: 12px; }
+        .m-right { flex: 1; padding: 40px; overflow-y: auto; display: flex; flex-direction: column; position: relative; }
+        
+        .close-icon {
+            position: absolute; top: 20px; right: 20px; width: 36px; height: 36px;
+            border-radius: 50%; background: #F1F5F9; color: var(--text-body);
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            font-size: 20px; transition: 0.2s; z-index: 10;
+        }
+        .close-icon:hover { background: #E2E8F0; color: black; }
+
+        /* ⚠️ NOTICE BOX */
+        .notice-card {
+            display: none; background: #FFFBEB; border: 1px solid #FCD34D;
+            border-radius: 12px; padding: 16px; margin: 20px 0;
+            color: #92400E; font-size: 14px; font-weight: 500; gap: 12px; align-items: start;
+        }
+
+        /* INPUTS */
+        .input-group { margin-bottom: 16px; }
+        .input-box {
+            width: 100%; padding: 14px 16px; border: 1px solid #CBD5E1; border-radius: 10px;
+            font-size: 15px; transition: 0.2s; outline: none; color: var(--text-title);
+        }
+        .input-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1); }
+        .toggle-link { text-align: center; margin-top: 16px; font-size: 14px; color: var(--text-body); cursor: pointer; }
+        .toggle-link:hover { color: var(--primary); text-decoration: underline; }
+
+        /* REVIEWS */
+        .review-list { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
+        .r-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+        .r-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text-title); margin-bottom: 4px; }
+        .r-body { font-size: 14px; color: var(--text-body); line-height: 1.5; }
+
+        /* 📱 MOBILE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .modal-box { flex-direction: column; height: 100%; border-radius: 0; }
+            .modal-overlay { padding: 0; }
+            .m-left { flex: none; height: 280px; padding: 20px; border-right: none; border-bottom: 1px solid var(--border); }
+            .m-right { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand">Store.io</div>
+            <div id="nav-auth">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>High-End Digital Assets</h1>
+        <p>Curated tools for professional creators.</p>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="container">
+        <div class="grid" id="product-grid">
+            <div style="grid-column: 1/-1; text-align: center; color: #94A3B8; padding: 60px;">
+                Loading Catalog...
+            </div>
+        </div>
+    </div>
+
+    <!-- 🛍️ PRODUCT MODAL -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-box">
+            <div class="close-icon" onclick="closeModals()">×</div>
+            
+            <div class="m-left">
+                <img id="p-img" src="" alt="">
+            </div>
+            
+            <div class="m-right">
+                <h2 id="p-title" style="font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 8px;"></h2>
+                <div id="p-price" style="font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 24px;"></div>
+
+                <!-- ⚠️ NOTICE -->
+                <div id="p-notice" class="notice-card">
+                    <span style="font-size: 18px;">⚠️</span>
+                    <span id="p-notice-text"></span>
+                </div>
+
+                <!-- BUY BUTTON (Logic Handled via JS) -->
+                <button id="p-buy-btn" class="btn btn-primary btn-full" style="padding: 16px; font-size: 16px; margin-bottom: 24px;">
+                    Buy Now
+                </button>
+
+                <div style="flex: 1;">
+                    <h4 style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #94A3B8; margin-bottom: 8px;">About Product</h4>
+                    <p id="p-desc" style="color: var(--text-body); font-size: 15px; white-space: pre-wrap;"></p>
+                </div>
+
+                <!-- REVIEWS -->
+                <div class="review-list">
+                    <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 12px;">Reviews</h4>
+                    <div id="p-reviews"></div>
+                    
+                    <div id="review-input-area" style="display:none; margin-top: 16px; gap: 10px; flex-direction: column;">
+                        <textarea id="rev-text" class="input-box" placeholder="Write a review..." rows="2"></textarea>
+                        <div style="display:flex; gap: 10px;">
+                            <select id="rev-stars" class="input-box" style="width: auto;">
+                                <option value="5">⭐⭐⭐⭐⭐</option>
+                                <option value="4">⭐⭐⭐⭐</option>
+                                <option value="3">⭐⭐⭐</option>
+                            </select>
+                            <button onclick="submitReview()" class="btn btn-primary" style="flex:1;">Post Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔐 AUTH MODAL (Login / Signup) -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-box" style="width: 420px; height: auto; flex-direction: column; padding: 48px; text-align: center; border-radius: 20px;">
+            <div class="close-icon" onclick="closeModals()">×</div>
+            
+            <h2 id="auth-header" style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">Sign In</h2>
+            <p style="color: var(--text-body); font-size: 14px; margin-bottom: 32px;">Access your purchases & download instantly.</p>
+
+            <!-- GOOGLE BTN -->
+            <button onclick="handleGoogle()" class="btn-google">
+                <svg viewBox="0 0 18 18">
+                    <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"></path>
+                    <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.715H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"></path>
+                    <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.448 2.797 1.237 3.935l2.727-2.224z" fill="#FBBC05"></path>
+                    <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.272C4.672 5.141 6.656 3.58 9 3.58z" fill="#EA4335"></path>
+                </svg>
+                Continue with Google
+            </button>
+
+            <div style="display:flex; align-items:center; color:#E2E8F0; margin-bottom: 24px;">
+                <div style="flex:1; height:1px; background:currentColor;"></div>
+                <span style="padding:0 12px; font-size:12px; color:var(--text-muted); font-weight:600;">OR EMAIL</span>
+                <div style="flex:1; height:1px; background:currentColor;"></div>
+            </div>
+
+            <!-- EMAIL FORM -->
+            <form id="auth-form" style="text-align: left;">
+                <div id="name-field" class="input-group" style="display:none;">
+                    <input type="text" id="in-name" class="input-box" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="in-email" class="input-box" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="in-pass" class="input-box" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" id="auth-submit" class="btn btn-primary btn-full">Sign In</button>
+            </form>
+
+            <div id="toggle-auth" class="toggle-link" onclick="switchAuthMode()">
+                New here? Create an account
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔥 FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // ---------------------------------------------------------
+        // 🔥 PASTE FIREBASE CONFIG HERE
+        // ---------------------------------------------------------
+        const firebaseConfig = {
+  apiKey: "AIzaSyBsqN79Fzb80pfxbX3N0Oq_LcLt8mfAidc",
+  authDomain: "trder-f0be8.firebaseapp.com",
+  databaseURL: "https://trder-f0be8-default-rtdb.firebaseio.com",
+  projectId: "trder-f0be8",
+  storageBucket: "trder-f0be8.firebasestorage.app",
+  messagingSenderId: "563351880166",
+  appId: "1:563351880166:web:571a888237d91f83871627"
+};
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
+        let currentProductId = null;
+        let isSignUp = false;
+        let activeProductLink = ""; // Store link if user tries to buy without login
+
+        // AUTH LISTENER
+        onAuthStateChanged(auth, (user) => {
+            const nav = document.getElementById('nav-auth');
+            const reviewArea = document.getElementById('review-input-area');
+            
+            if (user) {
+                currentUser = user;
+                nav.innerHTML = `<button onclick="doLogout()" class="btn btn-outline" style="padding: 8px 16px; font-size:13px;">Logout</button>`;
+                reviewArea.style.display = 'flex';
+                // Save to DB
+                set(ref(db, 'users/' + user.uid), { name: user.displayName || user.email, email: user.email });
+            } else {
+                currentUser = null;
+                nav.innerHTML = `<button onclick="openAuth()" class="btn btn-primary" style="padding: 8px 16px; font-size:13px;">Sign In</button>`;
+                reviewArea.style.display = 'none';
+            }
+        });
+
+        // 🛍️ LOAD PRODUCTS
+        onValue(ref(db, 'products'), (snap) => {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            const data = snap.val();
+
+            if (!data) return grid.innerHTML = '<p style="text-align:center; grid-column:1/-1;">No products found.</p>';
+
+            Object.keys(data).forEach(key => {
+                const p = data[key];
+                const price = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumSignificantDigits: 3 }).format(p.price);
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => showProduct(key);
+                card.innerHTML = `
+                    <div class="card-img-box"><img src="${p.productImage}" class="card-img"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">${p.name}</h3>
+                        <div class="card-footer">
+                            <span class="price-tag">${price}</span>
+                            <span class="btn-view">Details</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        });
+
+        // 👁️ SHOW PRODUCT DETAILS
+        window.showProduct = (key) => {
+            currentProductId = key;
+            const modal = document.getElementById('product-modal');
+            
+            // Clear previous data
+            document.getElementById('p-reviews').innerHTML = '<p style="color:#ccc; font-size:13px;">Loading...</p>';
+            
+            onValue(ref(db, 'products/' + key), (snap) => {
+                const p = snap.val();
+                
+                document.getElementById('p-img').src = p.productImage;
+                document.getElementById('p-title').innerText = p.name;
+                document.getElementById('p-desc').innerText = p.description;
+                document.getElementById('p-price').innerText = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(p.price);
+                
+                // NOTICE
+                const notice = document.getElementById('p-notice');
+                if(p.noticeText && p.noticeText.trim() !== "") {
+                    notice.style.display = "flex";
+                    document.getElementById('p-notice-text').innerText = p.noticeText;
+                } else {
+                    notice.style.display = "none";
+                }
+
+                // BUY BUTTON LOGIC
+                const buyBtn = document.getElementById('p-buy-btn');
+                if(p.razorpayLink) {
+                    buyBtn.style.display = "flex";
+                    activeProductLink = p.razorpayLink;
+                    buyBtn.onclick = () => handleBuyClick(); // Attach strict click handler
+                } else {
+                    buyBtn.style.display = "none";
+                }
+
+                modal.classList.add('modal-active');
+                document.body.style.overflow = 'hidden';
+                loadReviews(key);
+            });
+        };
+
+        // 🛑 STRICT BUY HANDLER (Redirect to Login)
+        window.handleBuyClick = () => {
+            if (currentUser) {
+                // User is logged in -> Open Payment Link
+                window.open(activeProductLink, '_blank');
+            } else {
+                // User NOT logged in -> Show Login Modal
+                // Close product modal temporarily (or keep open and layer on top)
+                // Here we keep product modal open and layer auth on top
+                openAuth(); 
+                alert("Please Sign In to complete your purchase.");
+            }
+        };
+
+        // REVIEWS SYSTEM
+        function loadReviews(pid) {
+            onValue(ref(db, `reviews/${pid}`), (snap) => {
+                const list = document.getElementById('p-reviews');
+                list.innerHTML = '';
+                const data = snap.val();
+                if(!data) return list.innerHTML = '<p style="font-size:13px; color:#94A3B8; font-style:italic;">No reviews yet.</p>';
+                
+                Object.values(data).forEach(r => {
+                    const stars = '★'.repeat(r.rating) + '☆'.repeat(5-r.rating);
+                    const item = document.createElement('div');
+                    item.className = 'r-item';
+                    item.innerHTML = `<div class="r-head"><span>${r.userName}</span><span style="color:#F59E0B;">${stars}</span></div><div class="r-body">${r.comment}</div>`;
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        window.submitReview = () => {
+            const txt = document.getElementById('rev-text').value;
+            const star = document.getElementById('rev-stars').value;
+            if(!txt) return alert("Write something!");
+            push(ref(db, `reviews/${currentProductId}`), {
+                userName: currentUser.displayName || "User",
+                uid: currentUser.uid,
+                comment: txt,
+                rating: parseInt(star),
+                timestamp: Date.now()
+            });
+            document.getElementById('rev-text').value = '';
+        };
+
+        // 🔐 AUTH LOGIC
+        window.openAuth = () => {
+            document.getElementById('auth-modal').classList.add('modal-active');
+            isSignUp = false;
+            updateAuthUI();
+        };
+
+        window.switchAuthMode = () => {
+            isSignUp = !isSignUp;
+            updateAuthUI();
+        };
+
+        function updateAuthUI() {
+            const head = document.getElementById('auth-header');
+            const sub = document.getElementById('auth-submit');
+            const tog = document.getElementById('toggle-auth');
+            const nameF = document.getElementById('name-field');
+
+            if(isSignUp) {
+                head.innerText = "Create Account";
+                sub.innerText = "Sign Up";
+                tog.innerText = "Already have an account? Sign In";
+                nameF.style.display = "block";
+            } else {
+                head.innerText = "Sign In";
+                sub.innerText = "Sign In";
+                tog.innerText = "New here? Create an account";
+                nameF.style.display = "none";
+            }
+        }
+
+        document.getElementById('auth-form').onsubmit = (e) => {
+            e.preventDefault();
+            const em = document.getElementById('in-email').value;
+            const pw = document.getElementById('in-pass').value;
+            const nm = document.getElementById('in-name').value;
+
+            if(isSignUp) {
+                createUserWithEmailAndPassword(auth, em, pw)
+                .then((creds) => updateProfile(creds.user, {displayName: nm}))
+                .then(() => closeModals())
+                .catch(e => alert(e.message));
+            } else {
+                signInWithEmailAndPassword(auth, em, pw)
+                .then(() => closeModals())
+                .catch(e => alert(e.message));
+            }
+        };
+
+        window.handleGoogle = () => {
+            signInWithPopup(auth, provider)
+            .then(() => closeModals())
+            .catch(e => alert(e.message));
+        };
+
+        window.doLogout = () => signOut(auth);
+
+        // UTILS
+        window.closeModals = () => {
+            document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('modal-active'));
+            document.body.style.overflow = '';
+        };
+
+        // Close on outside click
+        window.onclick = (e) => {
+            if(e.target.classList.contains('modal-overlay')) {
+                // If it's auth modal and product modal is open behind it, don't close product modal
+                if(e.target.id === 'auth-modal' && document.getElementById('product-modal').classList.contains('modal-active')) {
+                    document.getElementById('auth-modal').classList.remove('modal-active');
+                } else {
+                    e.target.classList.remove('modal-active');
+                    document.body.style.overflow = '';
+                }
+            }
+        };
+    </script>
+</body>
+</html>
